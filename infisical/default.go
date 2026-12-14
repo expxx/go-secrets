@@ -115,6 +115,46 @@ func NewIssuer(ctx context.Context, application, profileSlug, ttl string) (*Issu
 	return c.NewIssuer(ctx, application, profileSlug, ttl)
 }
 
+func KMSSign(keyID, data string) (string, error) {
+	c, err := def()
+	if err != nil {
+		return "", err
+	}
+	return c.KMSSign(keyID, data)
+}
+
+func KMSVerify(keyID, data, signature string) (bool, error) {
+	c, err := def()
+	if err != nil {
+		return false, err
+	}
+	return c.KMSVerify(keyID, data, signature)
+}
+
+func KMSPublicKey(keyID string) (string, error) {
+	c, err := def()
+	if err != nil {
+		return "", err
+	}
+	return c.KMSPublicKey(keyID)
+}
+
+func FindCertProfile(ctx context.Context, application, profileSlug string) (CertProfile, error) {
+	c, err := def()
+	if err != nil {
+		return CertProfile{}, err
+	}
+	return c.FindCertProfile(ctx, application, profileSlug)
+}
+
+func SignCertificate(ctx context.Context, profile CertProfile, csrPEM []byte, ttl string) (IssuedCertificate, error) {
+	c, err := def()
+	if err != nil {
+		return IssuedCertificate{}, err
+	}
+	return c.SignCertificate(ctx, profile, csrPEM, ttl)
+}
+
 // StatusCode is the HTTP status of an Infisical API error, or 0 for any
 // other error (no answer at all, for one).
 func StatusCode(err error) int {
